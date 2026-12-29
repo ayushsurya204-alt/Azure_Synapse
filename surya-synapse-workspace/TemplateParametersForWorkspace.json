@@ -1,0 +1,18 @@
+{
+	"$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentParameters.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"workspaceName": {
+			"value": "surya-synapse-workspace"
+		},
+		"surya-synapse-workspace-WorkspaceDefaultSqlServer_connectionString": {
+			"value": "Integrated Security=False;Encrypt=True;Connection Timeout=30;Data Source=tcp:surya-synapse-workspace.sql.azuresynapse.net,1433;Initial Catalog=@{linkedService().DBName}"
+		},
+		"extdatalake_properties_typeProperties_url": {
+			"value": "https://suryasynapsestorage.dfs.core.windows.net/"
+		},
+		"surya-synapse-workspace-WorkspaceDefaultStorage_properties_typeProperties_url": {
+			"value": "https://mansuryasynapse.dfs.core.windows.net"
+		}
+	}
+}
