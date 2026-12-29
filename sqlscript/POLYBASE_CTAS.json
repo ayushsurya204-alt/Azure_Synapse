@@ -1,0 +1,17 @@
+{
+	"name": "POLYBASE_CTAS",
+	"properties": {
+		"content": {
+			"query": "CREATE EXTERNAL TABLE parquet_table2\n(\n     Dealer_ID VARCHAR(4000),\n    Model_ID VARCHAR(4000),\n    Branch_ID VARCHAR(4000),\n    Date_ID VARCHAR(4000),\n    Units_Sold BIGINT,\n    Revenue BIGINT\n)\nWITH\n(\n    LOCATION = 'cetas_revenue_v2',\n    DATA_SOURCE = raw_ext_source_abffs,\n    FILE_FORMAT = parquet_format\n)\n\n\n-----CTAS(POLYBASE)\nCREATE TABLE poly_table\nWITH\n(\n    DISTRIBUTION = ROUND_ROBIN\n)\nAS\nSELECT * from parquet_table2\n\nSELECT * from poly_table",
+			"metadata": {
+				"language": "sql"
+			},
+			"currentConnection": {
+				"databaseName": "suryadedicatedpool",
+				"poolName": "suryadedicatedpool"
+			},
+			"resultLimit": 5000
+		},
+		"type": "SqlQuery"
+	}
+}

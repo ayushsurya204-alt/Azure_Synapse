@@ -1,0 +1,17 @@
+{
+	"name": "EXTERNAL_RES",
+	"properties": {
+		"content": {
+			"query": "---CREATE CREDENTIALS\n\nCREATE DATABASE SCOPED CREDENTIAL suryacreds\nWITH\n  IDENTITY = 'Managed Identity'\n\n------\n--CREATE EXT DATA SOURCE SOURCE\n----\nCREATE EXTERNAL DATA SOURCE raw_ext_source\nWITH\n(\n    LOCATION = 'https://suryasynapsestorage.dfs.core.windows.net/raw',\n    CREDENTIAL = suryacreds\n)\n\n---------\n--- CREATE PARQUET FILE FORMAT\n--------\nCREATE EXTERNAL FILE FORMAT parquet_format\nWITH\n(\n  FORMAT_TYPE = PARQUET,\n  DATA_COMPRESSION = 'org.apache.hadoop.io.compress.SnappyCodec'\n)\n\n\n\n------\n--CREATE EXT DATA SOURCE SOURCE abfss\n----\n\nCREATE EXTERNAL DATA SOURCE raw_ext_source_abffs\nWITH\n(\n    LOCATION = 'abfss://raw@suryasynapsestorage.dfs.core.windows.net/',\n    CREDENTIAL = suryacreds\n)",
+			"metadata": {
+				"language": "sql"
+			},
+			"currentConnection": {
+				"databaseName": "suryadedicatedpool",
+				"poolName": "suryadedicatedpool"
+			},
+			"resultLimit": 5000
+		},
+		"type": "SqlQuery"
+	}
+}
